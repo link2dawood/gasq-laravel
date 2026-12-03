@@ -132,6 +132,9 @@
     .footbar td { padding: 9px 0 11px; }
     .footbar .org { font-size: 8.5px; font-weight: bold; color: #1e3558; }
     .footbar .meta { font-size: 7.5px; color: #8592a5; margin-top: 2px; }
+
+    /* Styles a report built on this shell adds for its own blocks. */
+@yield('extra_styles')
 </style>
 </head>
 <body>

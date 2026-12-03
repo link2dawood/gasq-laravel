@@ -88,13 +88,16 @@ class ReportService
             // full, the vendor's cost and the savings withheld.
             'budget-calculator-preview' => 'pdf.cost-to-protect-estimate',
             'budget-calculator-allocation' => 'pdf.workforce-bill-rate-breakdown',
+            // Workforce appraisal: the CFO bill rate build-up, the post roster,
+            // the internal vs vendor comparison and the price realism review, in
+            // the house dashboard format (it used to render as a key/value dump).
+            'workforce-appraisal-report' => 'pdf.workforce-appraisal-report',
             // Generic standalone calculators (server-rendered PDF from latest session payload)
             'mobile-patrol-analysis',
             'gasq-tco-calculator',
             'government-contract-calculator',
             'economic-justification',
             'bill-rate-analysis',
-            'workforce-appraisal-report',
             'buyer-fit-index',
             'gasq-direct-labor-build-up',
             'gasq-additional-cost-stack' => 'pdf.standalone',
@@ -228,6 +231,7 @@ class ReportService
             'budget-calculator-preview' => 'Cost-to-Protect-Estimate-BUYER-EDITION',
             'budget-calculator-allocation' => 'Workforce-to-Post-Allocation',
             'vendor-weighted-rates' => 'Vendor-Weighted-Rate-Dashboard',
+            'workforce-appraisal-report' => 'Workforce-Appraisal-Report',
             default => str_replace(' ', '-', $type),
         };
         $stamp = ReportClock::now()->format('Y-m-d-His');
