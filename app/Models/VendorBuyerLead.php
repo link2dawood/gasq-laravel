@@ -18,6 +18,7 @@ class VendorBuyerLead extends Model
         'industry', 'industry_other', 'preferred_contact_method', 'scope', 'start_date', 'service_end_date',
         'hours_per_day', 'days_per_week', 'officers_per_shift', 'number_of_weeks', 'weekly_hours',
         'qualification_answers', 'qualification_status', 'qualification_submitted_at', 'status', 'notes',
+        'company_intel_domain', 'company_intel', 'company_intel_at',
     ];
 
     protected function casts(): array
@@ -33,7 +34,35 @@ class VendorBuyerLead extends Model
             'approved_budget' => 'decimal:2',
             'qualification_answers' => 'array',
             'qualification_submitted_at' => 'datetime',
+            'company_intel' => 'array',
+            'company_intel_at' => 'datetime',
         ];
+    }
+
+    /** Growjo's estimated annual revenue for the buyer, as Growjo prints it. */
+    public function companyRevenueLabel(): string
+    {
+        return $this->company_intel['revenue'] ?? 'Not estimated';
+    }
+
+    /** Growjo's estimated headcount for the buyer. */
+    public function companyEmployeesLabel(): string
+    {
+        $employees = $this->company_intel['employees'] ?? null;
+
+        return $employees ? number_format((int) $employees) : 'Not estimated';
+    }
+
+    /** True once a Growjo lookup has returned figures for this lead. */
+    public function hasCompanyIntel(): bool
+    {
+        return filled($this->company_intel['revenue'] ?? null) || filled($this->company_intel['employees'] ?? null);
+    }
+
+    /** The domain a lookup would run against, preferring the one already recorded. */
+    public function companyIntelDomain(): ?string
+    {
+        return $this->company_intel_domain ?: null;
     }
 
     public function vendor(): BelongsTo

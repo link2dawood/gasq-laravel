@@ -7,6 +7,7 @@ use App\Mail\BuyerQualificationSubmittedMail;
 use App\Models\VendorBuyerLead;
 use App\Models\VendorLeadInvitation;
 use App\Models\VendorLeadLink;
+use App\Services\GrowjoService;
 use App\Support\BuyerQualificationQuestionnaire;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -16,7 +17,7 @@ use Illuminate\Validation\Rule;
 
 class VendorBuyerLeadController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request, GrowjoService $growjo)
     {
         abort_unless($request->user()->isVendor(), 403);
         $filters = $request->validate([
@@ -36,7 +37,9 @@ class VendorBuyerLeadController extends Controller
         $invitations = VendorLeadInvitation::where('vendor_id', $request->user()->id)
             ->latest('sent_at')->latest('id')->limit(25)->get();
 
-        return view('vendor-buyer-leads.index', compact('link', 'leads', 'invitations'));
+        $companyLookupEnabled = $growjo->enabled();
+
+        return view('vendor-buyer-leads.index', compact('link', 'leads', 'invitations', 'companyLookupEnabled'));
     }
 
     public function rotate(Request $request)
@@ -187,6 +190,53 @@ class VendorBuyerLeadController extends Controller
         ]));
 
         return back()->with('status', 'Lead updated.');
+    }
+
+    /**
+     * Pull Growjo's estimated revenue and headcount for the buyer's company onto
+     * the lead.
+     *
+     * The lookup is explicit rather than automatic: every Growjo call is billed,
+     * so the vendor decides which leads are worth one, and the lead list never
+     * waits on a third party to paint. Growjo keys on a root domain, so the
+     * vendor may type one; otherwise the buyer's work email supplies it.
+     */
+    public function lookupCompany(Request $request, VendorBuyerLead $lead, GrowjoService $growjo)
+    {
+        abort_unless($request->user()->isVendor() && $lead->vendor_id === $request->user()->id, 404);
+
+        if (! $growjo->enabled()) {
+            return back()->with('status', 'Company lookups are not switched on yet. GASQ needs a Growjo API key in place first.');
+        }
+
+        $data = $request->validate(['domain' => ['nullable', 'string', 'max:253']]);
+        $domain = $growjo->domainFor($data['domain'] ?? null, $lead->email);
+
+        if ($domain === null) {
+            return back()->with('status', 'Add the buyer\'s company website to look them up. Growjo matches on a company domain, and a personal email address will not resolve to one.');
+        }
+
+        // A re-run on the same domain should refetch rather than return the cached
+        // figures the vendor is already looking at.
+        if ($lead->company_intel_domain === $domain) {
+            $growjo->forget($domain);
+        }
+
+        $snapshot = $growjo->lookup($domain);
+
+        if ($snapshot === null) {
+            $lead->update(['company_intel_domain' => $domain, 'company_intel' => null, 'company_intel_at' => now()]);
+
+            return back()->with('status', 'Growjo has no revenue or headcount estimate for '.$domain.'.');
+        }
+
+        $lead->update([
+            'company_intel_domain' => $domain,
+            'company_intel' => $snapshot,
+            'company_intel_at' => now(),
+        ]);
+
+        return back()->with('status', 'Company estimate updated from Growjo for '.$domain.'.');
     }
 
     /**

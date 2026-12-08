@@ -56,6 +56,7 @@
                     <li><a href="{{ route('gasq-certified') }}" class="text-gasq-muted text-decoration-none">GASQ Certified&trade; Standard</a></li>
                     <li><a href="{{ route('vendor-qualification-standard') }}" class="text-gasq-muted text-decoration-none">Vendor Qualification Standard</a></li>
                     <li><a href="https://livingwage.mit.edu/" target="_blank" rel="noopener noreferrer" class="text-gasq-muted text-decoration-none">MIT Living Wage Calculator</a></li>
+                    <li><a href="https://growjo.com/" target="_blank" rel="noopener noreferrer" class="text-gasq-muted text-decoration-none">Growjo Company Revenue Data</a></li>
                     <li><a href="{{ route('terms') }}" class="text-gasq-muted text-decoration-none">Terms &amp; Conditions</a></li>
                     <li><a href="{{ route('privacy-policy') }}" class="text-gasq-muted text-decoration-none">Privacy Policy</a></li>
                     <li><a href="{{ route('contact') }}" class="text-gasq-muted text-decoration-none">Contact Us</a></li>

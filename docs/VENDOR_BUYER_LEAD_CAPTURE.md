@@ -12,4 +12,6 @@ Each submission enters that vendor's inbox as **New**. Vendors can search contac
 
 This phase captures enquiries in the vendor inbox. It does not send invitation emails, send submission notifications, register buyers, generate estimates, or create bid opportunities. Vendors share the links themselves. No messages are sent automatically.
 
+Each lead also carries an optional Growjo lookup, which fills in the buyer company's estimated annual revenue and employee count on request. It stays hidden until a Growjo API key is configured. See `docs/GROWJO_COMPANY_DATA.md`.
+
 Validation: `vendor/bin/phpunit tests/Feature/VendorBuyerLeadTest.php`.

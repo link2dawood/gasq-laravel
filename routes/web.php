@@ -170,6 +170,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/vendor/buyer-leads/invitation/send', [\App\Http\Controllers\VendorBuyerLeadController::class, 'sendInvitation'])
         ->middleware('throttle:20,1')->name('vendor-buyer-leads.send-invitation');
     Route::patch('/vendor/buyer-leads/{lead}', [\App\Http\Controllers\VendorBuyerLeadController::class, 'update'])->name('vendor-buyer-leads.update');
+    Route::post('/vendor/buyer-leads/{lead}/company-intel', [\App\Http\Controllers\VendorBuyerLeadController::class, 'lookupCompany'])
+        ->middleware('throttle:20,1')->name('vendor-buyer-leads.company-intel');
     Route::get('/vendor/leads', [VendorLeadsController::class, 'index'])->name('vendor-leads.index');
     Route::get('/vendor-opportunities/manage/{invitation}', [VendorOpportunityController::class, 'manage'])
         ->name('vendor-opportunities.manage');

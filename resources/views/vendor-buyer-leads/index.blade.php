@@ -91,6 +91,34 @@
         <p><strong>Email:</strong> <a href="mailto:{{ $lead->email }}">{{ $lead->email }}</a><br><strong>Phone:</strong> {{ $lead->phone }}@if($lead->preferred_contact_method)<br><strong>Prefers:</strong> {{ \App\Support\BuyerQualificationQuestionnaire::CONTACT_METHODS[$lead->preferred_contact_method] ?? 'Not supplied' }}@endif</p>
         @if($lead->decision_maker_name)<p><strong>Authorized decision-maker:</strong> {{ $lead->decision_maker_name }}<br><strong>Decision-maker phone:</strong> {{ $lead->decision_maker_phone ?: 'Not supplied' }}<br><strong>Decision-maker email:</strong> {{ $lead->decision_maker_email ?: 'Not supplied' }}</p>@endif
         <p><strong>Site:</strong> {{ $lead->site_address }}@if($lead->industry)<br><strong>Industry:</strong> {{ $lead->industryLabel() }}@endif<br><strong>Service:</strong> {{ $lead->serviceTypeLabel() }}<br><strong>Approved budget:</strong> {{ $lead->approvedBudgetLabel() }}<br><strong>Requested start:</strong> {{ $lead->start_date?->format('M j, Y') ?? 'Not supplied' }}@if($lead->service_end_date)<br><strong>Duration/end date:</strong> {{ $lead->service_end_date->format('M j, Y') }}@endif<br><strong>Coverage:</strong> {{ $lead->coverageLabel() }}<br><strong>Weekly service hours:</strong> {{ $lead->weekly_hours ?? 'Not supplied' }}</p>
+        @if($companyLookupEnabled || $lead->hasCompanyIntel())
+        <div class="border rounded bg-light p-3 mb-3">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+                <p class="fw-semibold mb-0">Buyer company size <span class="badge bg-secondary align-middle">Growjo estimate</span></p>
+                @if($lead->company_intel_at)<span class="small text-muted">Checked {{ \App\Support\ReportClock::recorded($lead->company_intel_at) }}</span>@endif
+            </div>
+            @if($lead->hasCompanyIntel())
+            <p class="mb-1 mt-2"><strong>Estimated annual revenue:</strong> {{ $lead->companyRevenueLabel() }}<br><strong>Estimated employees:</strong> {{ $lead->companyEmployeesLabel() }}@if($lead->company_intel['employeeGrowth'] ?? null)<br><strong>Employee growth:</strong> {{ $lead->company_intel['employeeGrowth'] }}@endif<br><strong>Matched on:</strong> {{ $lead->companyIntelDomain() ?? 'Not recorded' }}</p>
+            <p class="small text-muted mb-0">Growjo figures are modelled estimates, not filed accounts. Treat them as a sizing signal for qualification, never as the basis for a price.@if($lead->company_intel['profileUrl'] ?? null) <a href="{{ $lead->company_intel['profileUrl'] }}" target="_blank" rel="noopener noreferrer">View the Growjo profile</a>.@endif</p>
+            @elseif($lead->company_intel_at)
+            <p class="small text-muted mb-0 mt-2">Growjo returned no estimate for {{ $lead->companyIntelDomain() ?? 'this company' }}. Smaller and privately held buyers are often absent from its index.</p>
+            @else
+            <p class="small text-muted mb-0 mt-2">Look the buyer up to see Growjo's estimated revenue and headcount before the qualification meeting.</p>
+            @endif
+            @if($companyLookupEnabled)
+            <form method="POST" action="{{ route('vendor-buyer-leads.company-intel', $lead) }}" class="row g-2 align-items-end mt-2">@csrf
+                <div class="col-sm-7">
+                    <label class="form-label small mb-1" for="domain-{{ $lead->id }}">Company website or domain (optional)</label>
+                    <input class="form-control form-control-sm" id="domain-{{ $lead->id }}" name="domain" maxlength="253" placeholder="{{ $lead->companyIntelDomain() ?? 'example.com' }}" value="{{ $lead->companyIntelDomain() }}">
+                </div>
+                <div class="col-sm-5">
+                    <button class="btn btn-outline-secondary btn-sm" type="submit">{{ $lead->company_intel_at ? 'Refresh company estimate' : 'Look up company size' }}</button>
+                </div>
+                <div class="col-12"><span class="form-text">Leave blank to match on the buyer's work email domain. Growjo cannot match a personal email address.</span></div>
+            </form>
+            @endif
+        </div>
+        @endif
         <p class="mb-1"><strong>Duties and requirements</strong></p><div style="white-space:pre-wrap;overflow-wrap:anywhere;">{{ $lead->scope }}</div>
         @if($lead->qualification_answers)
         @php $sections = \App\Support\BuyerQualificationQuestionnaire::answerSummary($lead); $clarify = \App\Support\BuyerQualificationQuestionnaire::clarificationItems($lead); @endphp

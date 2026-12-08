@@ -100,6 +100,26 @@ return [
         'custom_properties' => env('HUBSPOT_CUSTOM_PROPERTIES', true),
     ],
 
+    'growjo' => [
+        // Growjo Company Data API: estimated annual revenue and employee counts
+        // for a buyer's organization, keyed on the company's root domain.
+        // Lookups stay dormant until GROWJO_API_KEY is set, so this ships inert
+        // and activates the moment the licensed key is added to .env.
+        'key' => env('GROWJO_API_KEY'),
+
+        // Endpoint. Growjo documents GET growjo.com/api?url=<domain>&api_key=<key>.
+        // Overridable so a contract change needs no deploy.
+        'endpoint' => env('GROWJO_API_ENDPOINT', 'https://growjo.com/api'),
+
+        // How long a company snapshot is reused before another call is spent.
+        // Growjo re-estimates monthly at most and every call is billed.
+        'cache_days' => env('GROWJO_CACHE_DAYS', 30),
+
+        // Public company profile, linked beside the figures so the vendor can
+        // read Growjo's own page for the estimate.
+        'profile_url' => env('GROWJO_PROFILE_URL', 'https://growjo.com/company/'),
+    ],
+
     'twilio' => [
         'account_sid' => env('TWILIO_ACCOUNT_SID'),
         'auth_token' => env('TWILIO_AUTH_TOKEN'),
