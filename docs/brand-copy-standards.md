@@ -57,6 +57,12 @@ Protect" (over-capitalized "To"), "Workforce to Post" (missing hyphens),
 - **"The Financial Operating System for Security Procurement"** — superseded by
   *The Financial Procurement System for Security Services™*. One positioning line,
   not two near-identical ones.
+- **"Shared Resources Safe Zone Rate"** (and the hyphenated *"Shared Resources
+  Safe-Zone Rate"*) — superseded by **Initial Mobilization Rate**. This was the
+  Know Before You Bid calculator's label for the loaded wage, and it borrowed
+  *Shared Resource* from the unrelated **Verified Shared Resource Rate™**, which
+  is an operating model with its own eligibility and approval rules. Two
+  different things must not share a name.
 
 ### Approved brand structure
 
@@ -99,6 +105,8 @@ Use one word per concept. Don't swap synonyms mid-flow.
 | **Appraisal** | GASQ's formal, GASQ Certified™ Cost to Protect™ report for a job | The document, not the number. |
 | **Offer** | The buyer's posted job/opportunity extended to vendors | The "security job offer announcement." |
 | **Bid** | A vendor's formal response (price + terms) to an offer | Vendors submit bids; buyers review them. |
+| **Initial Mobilization Rate** | The loaded wage shown beneath the Cost to Protect™ figures: baseline wage divided by the employer fringe factor | A calculator figure. Not a *Verified Shared Resource Rate™*, which is a separate operating model. |
+| **Verified Shared Resource Rate™** | Vendor pricing approved under GASQ's shared-resource operating model | Requires verified weekly billable hours and a line-item bill-rate breakdown. An operating model, not a discount. |
 
 **Key distinction:** an **estimate** is GASQ's number; a **quote/bid** is a
 vendor's number. Never call a vendor's price an "estimate," and never call GASQ's

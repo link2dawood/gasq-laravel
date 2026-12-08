@@ -82,7 +82,7 @@
                     <div class="form-text" id="return-to-help">{{ $returnToName }} at {{ $returnToCompany }} receives your completed form at this address.</div>
                 </div>
                 <div class="col-12">
-                    <label class="form-label" for="site_address">Service location/address *</label>
+                    <label class="form-label" for="site_address">Service location address/city/state/zip code *</label>
                     <input class="form-control @error('site_address') is-invalid @enderror" id="site_address" name="site_address" maxlength="500" value="{{ old('site_address') }}" required>
                     @error('site_address')<div class="invalid-feedback">{{ $message }}</div>@enderror
                 </div>

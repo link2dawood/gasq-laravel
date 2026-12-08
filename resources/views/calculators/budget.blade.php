@@ -293,7 +293,7 @@
           ]" />
 
           <div class="d-flex justify-content-between small text-gasq-muted mb-3 px-1">
-            <span>Shared Resources Safe Zone Rate: <strong id="r_loadedWage">{{ \App\Support\Currency::format(0) }}</strong></span>
+            <span>Initial Mobilization Rate: <strong id="r_loadedWage">{{ \App\Support\Currency::format(0) }}</strong></span>
             <span>Annual Coverage: <strong id="r_hours">0</strong> hrs</span>
           </div>
           <div class="text-center small mb-4">

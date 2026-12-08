@@ -374,7 +374,7 @@
           <div class="vm-tsub">Includes relief &amp; supervision</div>
         </div>
         <div class="vm-tile">
-          <div class="vm-tlabel">Shared Resources Safe-Zone Rate</div>
+          <div class="vm-tlabel">Initial Mobilization Rate</div>
           <div class="vm-tval">$35.71<span style="font-size:.9rem;color:var(--vm-muted)">/hr</span></div>
           <div class="vm-tsub">Loaded wage floor for sustainability</div>
         </div>
