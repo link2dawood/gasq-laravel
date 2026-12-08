@@ -9,7 +9,7 @@
             <h3 class="mb-1">Vendor Qualification Response</h3>
             <p class="text-muted">
                 Submitted by <strong>{{ $questionnaire->vendor?->name }}</strong>
-                on {{ $questionnaire->submitted_at?->format('M j, Y g:i A') }}
+                on {{ \App\Support\ReportClock::recorded($questionnaire->submitted_at) }}
             </p>
 
             <div class="d-flex gap-2 mb-4">

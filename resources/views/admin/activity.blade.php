@@ -76,7 +76,7 @@
                             };
                         @endphp
                         <tr>
-                            <td class="small text-nowrap">{{ $event->created_at?->format('M j, Y g:i A') }}</td>
+                            <td class="small text-nowrap">{{ \App\Support\ReportClock::recorded($event->created_at) }}</td>
                             <td class="small">
                                 @if($event->user)
                                     <div class="fw-semibold">{{ $event->user->name }}</div>

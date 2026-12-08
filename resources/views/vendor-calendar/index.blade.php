@@ -35,7 +35,7 @@
 @forelse($appointments as $appointment)
 <article class="border rounded p-3 mb-3"><h3 class="h5">{{ $appointment->buyer_name }} · {{ ucfirst($appointment->status) }}</h3><p>{{ $appointment->buyer_email }}<br>{{ $appointment->starts_at->setTimezone($appointment->timezone)->format('l, F j, Y g:i A T (P)') }} · {{ $appointment->timezone }}</p>
 <p style="white-space:pre-wrap;">{{ $appointment->meeting_details }}</p>
-<details><summary>Confirmation and reminder delivery</summary>@forelse($appointment->messages as $message)<p class="small mb-1">{{ ucfirst($message->audience) }} · {{ str_replace('_', ' ', $message->kind) }} · {{ $message->status }} @if($message->sent_at) · {{ $message->sent_at->format('M j, g:i A') }} @endif</p>@empty<p>No messages queued.</p>@endforelse</details>
+<details><summary>Confirmation and reminder delivery</summary>@forelse($appointment->messages as $message)<p class="small mb-1">{{ ucfirst($message->audience) }} · {{ str_replace('_', ' ', $message->kind) }} · {{ $message->status }} @if($message->sent_at) · {{ \App\Support\ReportClock::recorded($message->sent_at, 'M j, g:i A') }} @endif</p>@empty<p>No messages queued.</p>@endforelse</details>
 @if($appointment->status === 'scheduled' && $appointment->starts_at->isFuture())<form class="mt-3" method="POST" action="{{ route('vendor-calendar.cancel', $appointment) }}">@csrf<button class="btn btn-sm btn-outline-danger" type="submit">Cancel appointment</button><p class="small text-muted mt-1">Canceling makes this slot available again. Remove the slot above if you no longer want to offer it.</p></form>@endif
 </article>
 @empty<p class="text-muted">No appointments yet.</p>@endforelse

@@ -13,7 +13,7 @@
 
     <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-1">
         <h1 class="h3 mb-0">Performance Dashboard</h1>
-        <div class="text-gasq-muted small">Live from real platform data · {{ $now->format('M j, Y g:i A') }}</div>
+        <div class="text-gasq-muted small">Live from real platform data · {{ \App\Support\ReportClock::recorded($now) }}</div>
     </div>
     <p class="text-gasq-muted small mb-4">Internal view. Contract values use the amount frozen at award; older awards fall back to the job budget estimate.</p>
 

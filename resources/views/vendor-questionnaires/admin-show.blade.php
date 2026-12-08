@@ -15,7 +15,7 @@
             <p class="small">
                 Status: <strong>{{ strtoupper($questionnaire->status) }}</strong>
                 @if($questionnaire->submitted_at)
-                    &middot; Submitted {{ $questionnaire->submitted_at->format('M j, Y g:i A') }}
+                    &middot; Submitted {{ \App\Support\ReportClock::recorded($questionnaire->submitted_at) }}
                 @endif
             </p>
 

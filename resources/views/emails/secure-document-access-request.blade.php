@@ -12,7 +12,7 @@
     <p style="margin:0 0 6px;font-size:13px;color:#6b7280;">
         Name: {{ $accessRequest->requester_name ?: 'Not given' }}<br>
         Company: {{ $accessRequest->requester_company ?: 'Not given' }}<br>
-        Requested: {{ $accessRequest->created_at->format('F j, Y g:i A') }}
+        Requested: {{ \App\Support\ReportClock::recorded($accessRequest->created_at, 'F j, Y g:i A') }}
     </p>
 
     <p style="margin:16px 0 24px;">

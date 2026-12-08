@@ -39,6 +39,22 @@ class ReportClock
     }
 
     /**
+     * A stamp for an instant that was recorded, and may never have happened.
+     *
+     * Separate from stamp(), where omitting the argument deliberately means
+     * "now": a null sent_at or opened_at means the event has not occurred, and
+     * printing the current time for it would invent a fact the record denies.
+     */
+    public static function recorded(CarbonInterface|\DateTimeInterface|string|null $when, string $format = 'M j, Y g:i A'): ?string
+    {
+        if ($when === null || (is_string($when) && trim($when) === '')) {
+            return null;
+        }
+
+        return self::stamp($when, $format);
+    }
+
+    /**
      * A date and time with its zone named, e.g. "Nov 18, 2026 3:04 PM EST".
      * Readers cannot tell which zone a bare time belongs to, and on a document
      * that sets a validity window that ambiguity matters.

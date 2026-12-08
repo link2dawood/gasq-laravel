@@ -16,7 +16,7 @@
     @forelse($estimates as $estimate)
     <article class="border rounded p-3 mb-3">
         <div class="d-flex flex-wrap justify-content-between gap-2"><h2 class="h5"><a href="{{ route('vendor-estimates.edit', $estimate) }}">{{ $estimate->title }}</a></h2><span>{{ \App\Models\VendorLeadEstimate::STATUSES[$estimate->status] }}</span></div>
-        <p class="small text-muted">{{ $estimate->number }} · Updated {{ $estimate->updated_at->format('M j, Y g:i A') }}</p>
+        <p class="small text-muted">{{ $estimate->number }} · Updated {{ \App\Support\ReportClock::recorded($estimate->updated_at) }}</p>
         <p>{{ $estimate->buyer['contact_name'] }}{{ !empty($estimate->buyer['company']) ? ' · '.$estimate->buyer['company'] : '' }}<br>{{ $estimate->buyer['site_address'] }}</p>
         <p class="mb-2"><strong>{{ $estimate->money($estimate->totals()['first_year']) }}</strong> first-year total · Valid through {{ $estimate->valid_until->format('M j, Y') }} @if($estimate->valid_until->isBefore(today()))<span class="text-danger">(Expired)</span>@endif</p>
         <a href="{{ route('vendor-estimates.edit', $estimate) }}">Review / edit estimate</a>

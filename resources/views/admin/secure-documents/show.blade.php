@@ -52,8 +52,8 @@
       ['Pages read', $engagement['page_count']
           ? $engagement['pages_read'] . ' / ' . $engagement['page_count']
           : $engagement['pages_read']],
-      ['First viewed', $engagement['first_viewed_at'] ? \Illuminate\Support\Carbon::parse($engagement['first_viewed_at'])->format('M j, g:i A') : 'Not yet'],
-      ['Last viewed', $engagement['last_viewed_at'] ? \Illuminate\Support\Carbon::parse($engagement['last_viewed_at'])->format('M j, g:i A') : '—'],
+      ['First viewed', \App\Support\ReportClock::recorded($engagement['first_viewed_at'], 'M j, g:i A') ?? 'Not yet'],
+      ['Last viewed', \App\Support\ReportClock::recorded($engagement['last_viewed_at'], 'M j, g:i A') ?? '—'],
     ] as [$label, $value])
       <div class="col-6 col-md-2">
         <div class="card gasq-card h-100"><div class="card-body p-3">
@@ -203,7 +203,7 @@
           <div style="max-height:32rem;overflow-y:auto">
             @forelse($events as $event)
               <div class="d-flex gap-2 pb-2 mb-2 border-bottom">
-                <div class="small text-gasq-muted" style="min-width:6.5rem">{{ $event->created_at->format('M j, g:i A') }}</div>
+                <div class="small text-gasq-muted" style="min-width:6.5rem">{{ \App\Support\ReportClock::recorded($event->created_at, 'M j, g:i A') }}</div>
                 <div>
                   <div class="small fw-semibold">{{ \Illuminate\Support\Str::headline(strtolower($event->event_type)) }}</div>
                   @if($event->recipient)

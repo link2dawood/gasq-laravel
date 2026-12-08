@@ -13,7 +13,7 @@
                         <h3>Questionnaire Submitted</h3>
                         <p class="text-muted">
                             Your response was sent to the buyer on
-                            <strong>{{ $questionnaire->submitted_at?->format('M j, Y g:i A') }}</strong>.
+                            <strong>{{ \App\Support\ReportClock::recorded($questionnaire->submitted_at) }}</strong>.
                         </p>
                     </div>
 

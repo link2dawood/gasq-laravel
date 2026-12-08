@@ -26,7 +26,7 @@
                     <tbody>
                         @foreach($transactions as $tx)
                             <tr>
-                                <td>{{ $tx->created_at->format('M j, Y H:i') }}</td>
+                                <td>{{ \App\Support\ReportClock::recorded($tx->created_at, 'M j, Y H:i') }}</td>
                                 <td>{{ $tx->type }}</td>
                                 <td class="{{ $tx->tokens_change >= 0 ? 'text-success' : 'text-danger' }}">
                                     {{ $tx->tokens_change >= 0 ? '+' : '' }}{{ $tx->tokens_change }}

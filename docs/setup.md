@@ -138,15 +138,39 @@ The app defaults to Laravel's `database` queue connection. A queue worker is req
 ## Report timezone
 
 The application stores and reasons in UTC, which is right for an audit trail and
-wrong on a document a buyer reads: a report generated at 3:04 PM in New York
-printed "8:04 PM". Every date and time on a report now goes through
+wrong on anything a person reads: a report generated at 3:04 PM in New York
+printed "8:04 PM", and a vendor reported invitation opens arriving "5 hours
+ahead". Every date and time shown to a person now goes through
 `App\Support\ReportClock`, which renders in `config('reports.timezone')` and
-names the zone alongside the time.
+names the zone alongside the time, so nobody has to guess which clock they are
+reading.
 
 `America/New_York` is the Eastern zone, not a fixed offset, so it prints EST in
 winter and EDT over daylight saving. A literal `EST` would be an hour wrong all
-summer. Audit records on the protected-PDF history pages stay in UTC on purpose;
-they are evidence, not reading material.
+summer.
+
+Use `ReportClock::recorded($instant)` for a stored timestamp and
+`ReportClock::stamp()` for the current moment. They differ on null: `recorded()`
+returns null, because a null `sent_at` means the event has not happened, while
+`stamp()` with no argument deliberately means now.
+
+The protected-PDF history pages are converted too. Earlier these were left in
+UTC as "evidence, not reading material", which was wrong on both counts: the
+stored record is still UTC regardless of how the page renders it, and vendors do
+read these pages.
+
+Three kinds of timestamp are deliberately left alone, and
+`ReportTimezoneDisplayTest` enumerates them so they are not "fixed" into a
+five-hour shift:
+
+1. Appointment times that carry their own timezone column already convert
+   through it, which is more accurate than a single site-wide zone.
+2. Times a person types into a `datetime-local` field are stored as the digits
+   typed and read back the same way, so the form and its list agree. Coupon
+   expiry is one of these.
+3. Interview times are the same wall-clock arrangement end to end, including the
+   `.ics` export in `App\Support\InterviewCalendar`. Correcting these means
+   storing true UTC on write, which is a data migration, not a display change.
 
 ## Scheduler note
 

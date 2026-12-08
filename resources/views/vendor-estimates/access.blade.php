@@ -9,11 +9,11 @@
 <p>The PDF password is restricted until your appointment review is complete and your vendor manually releases access.</p>
 <p>Use the scheduling link in your estimate email to arrange your review.</p>
 @elseif(!$verified)
-<p>Your vendor released access on {{ $delivery->password_released_at->utc()->format('M j, Y g:i A') }} UTC. Verify the original buyer email to retrieve the password.</p>
+<p>Your vendor released access on {{ \App\Support\ReportClock::recorded($delivery->password_released_at) }}. Verify the original buyer email to retrieve the password.</p>
 <form method="POST" action="{{ route('vendor-pdf.code', $delivery->scheduling_token) }}">@csrf<button type="submit">Email my verification code</button></form>
 <form method="POST" action="{{ route('vendor-pdf.verify', $delivery->scheduling_token) }}">@csrf<label for="code">Six-digit verification code</label><input id="code" name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required><button type="submit">Verify email</button></form>
 @else
-<p>Your email is verified for this delivery. Online access expires {{ $delivery->access_expires_at->utc()->format('M j, Y g:i A') }} UTC.</p>
+<p>Your email is verified for this delivery. Online access expires {{ \App\Support\ReportClock::recorded($delivery->access_expires_at) }}.</p>
 @if($revealedPassword !== null)<p class="notice">PDF password: <code>{{ $revealedPassword }}</code></p>@endif
 <form method="POST" action="{{ route('vendor-pdf.reveal', $delivery->scheduling_token) }}">@csrf<button type="submit">Reveal PDF password</button></form>
 <form method="POST" action="{{ route('vendor-pdf.download', $delivery->scheduling_token) }}">@csrf<button type="submit">Download protected PDF</button></form>

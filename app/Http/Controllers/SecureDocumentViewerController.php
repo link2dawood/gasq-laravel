@@ -11,6 +11,7 @@ use App\Models\DocumentSession;
 use App\Models\SecureDocument;
 use App\Services\SecureDocument\DocumentAccessService;
 use App\Services\SecureDocument\SecureDocumentService;
+use App\Support\ReportClock;
 use App\Support\SecureDocument as Flow;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -278,7 +279,7 @@ class SecureDocumentViewerController extends Controller
             'CONFIDENTIAL',
             $document->buyer_organization ? 'Prepared for '.$document->buyer_organization : null,
             'Viewed by '.$recipient->email,
-            now()->format('F j, Y g:i A'),
+            ReportClock::stamp(null, 'F j, Y g:i A'),
             $document->public_id,
         ];
     }

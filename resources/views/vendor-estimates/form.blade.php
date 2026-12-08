@@ -21,7 +21,7 @@
             <p class="mb-3"><a class="btn btn-outline-primary btn-sm" href="{{ route('budget-calculator.index', ['from' => 'estimate', 'estimate' => $estimate->id]) }}">Open Know Before You Bid Calculator</a></p>
             @if($estimate->hasBudgetDashboard())
                 <div class="alert alert-success py-2 small">
-                    <strong>Dashboard attached.</strong> Saved {{ $estimate->budget_scenario_at?->format('M j, Y g:i A') ?? 'earlier' }}. The estimate PDF carries the cost to protect summary, the budget summary and the budget line items.
+                    <strong>Dashboard attached.</strong> Saved {{ \App\Support\ReportClock::recorded($estimate->budget_scenario_at) ?? 'earlier' }}. The estimate PDF carries the cost to protect summary, the budget summary and the budget line items.
                     <br>The buyer's emailed copy withholds your vendor cost, the capital recovered and the payback period. Your own download shows them in full.
                 </div>
                 <div class="d-flex flex-wrap gap-2">
@@ -180,10 +180,10 @@
         @forelse($deliveries as $delivery)
         <article class="border rounded p-3 mb-2">
             <strong>{{ \App\Models\VendorEstimateDelivery::STATUSES[$delivery->status] }}</strong>
-            <p class="mb-1">To {{ $delivery->recipient }} · Requested {{ $delivery->created_at->format('M j, Y g:i A') }}</p>
-            @if($delivery->sent_at)<p class="mb-1">Transport accepted {{ $delivery->sent_at->format('M j, Y g:i A') }}</p>@endif
+            <p class="mb-1">To {{ $delivery->recipient }} · Requested {{ \App\Support\ReportClock::recorded($delivery->created_at) }}</p>
+            @if($delivery->sent_at)<p class="mb-1">Transport accepted {{ \App\Support\ReportClock::recorded($delivery->sent_at) }}</p>@endif
             @if($delivery->failure_code)<p class="mb-1">Delivery detail: {{ $delivery->failure_code }}</p>@endif
-            @if($delivery->scheduling_opened_at)<p class="mb-1">Scheduling link opened {{ $delivery->scheduling_opened_at->format('M j, Y g:i A') }}</p>@endif
+            @if($delivery->scheduling_opened_at)<p class="mb-1">Scheduling link opened {{ \App\Support\ReportClock::recorded($delivery->scheduling_opened_at) }}</p>@endif
             @if($delivery->accessPageLive())
             <p class="mt-2"><a href="{{ $delivery->accessUrl() }}" target="_blank" rel="noopener noreferrer">Buyer PDF access page</a></p>
             @else
@@ -198,9 +198,9 @@
             </div>
             @endif
             @if($delivery->access_revoked_at)
-                <p>Online access revoked {{ $delivery->access_revoked_at->utc()->format('M j, Y g:i A') }} UTC.</p>
+                <p>Online access revoked {{ \App\Support\ReportClock::recorded($delivery->access_revoked_at) }}.</p>
             @elseif($delivery->password_released_at)
-                <p>Password released {{ $delivery->password_released_at->utc()->format('M j, Y g:i A') }} UTC by vendor #{{ $delivery->password_released_by }}. Access expires {{ $delivery->access_expires_at->utc()->format('M j, Y g:i A') }} UTC.</p>
+                <p>Password released {{ \App\Support\ReportClock::recorded($delivery->password_released_at) }} by vendor #{{ $delivery->password_released_by }}. Access expires {{ \App\Support\ReportClock::recorded($delivery->access_expires_at) }}.</p>
             @elseif($delivery->status === 'sent' && $delivery->password_hash)
                 @php($eligibleReviews = $reviews->filter(fn ($review) => $review->buyer_email === $delivery->recipient && $review->ends_at->gte($delivery->created_at)))
                 @if($eligibleReviews->isNotEmpty())
@@ -238,7 +238,7 @@
     <section class="mt-4"><h2 class="h4">Protected PDF access history</h2>
     <p class="small text-muted">Times are UTC. Records cover app activity and identify each PDF by its checksum. Opens of emailed or downloaded PDFs outside the website cannot be observed.</p>
     <div class="table-responsive"><table class="table"><thead><tr><th>Time (UTC)</th><th>Event</th><th>Delivery / actor</th><th>PDF checksum</th></tr></thead><tbody>
-    @forelse($accessHistory as $event)<tr><td>{{ $event->created_at->utc()->format('M j, Y H:i:s') }}</td><td>{{ str_replace('_', ' ', $event->event) }}</td><td>{{ $event->vendor_estimate_delivery_id ?? 'Vendor download' }} / {{ $event->actor_id ?? 'Buyer or system' }}</td><td><small title="{{ $event->pdf_sha256 }}">{{ substr($event->pdf_sha256 ?? '', 0, 12) }}</small></td></tr>@empty<tr><td colspan="4">No protected PDF activity recorded yet.</td></tr>@endforelse
+    @forelse($accessHistory as $event)<tr><td>{{ \App\Support\ReportClock::recorded($event->created_at, 'M j, Y H:i:s') }}</td><td>{{ str_replace('_', ' ', $event->event) }}</td><td>{{ $event->vendor_estimate_delivery_id ?? 'Vendor download' }} / {{ $event->actor_id ?? 'Buyer or system' }}</td><td><small title="{{ $event->pdf_sha256 }}">{{ substr($event->pdf_sha256 ?? '', 0, 12) }}</small></td></tr>@empty<tr><td colspan="4">No protected PDF activity recorded yet.</td></tr>@endforelse
     </tbody></table></div>{{ $accessHistory->links() }}
     </section>
     @endif
